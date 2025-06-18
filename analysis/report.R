@@ -9,5 +9,5 @@ plot_age <- ggplot(data = df_input, aes(df_input$age)) + geom_histogram()
 
 ggsave(
     plot = plot_age,
-    filename = "report.png", path = here::here("output"),
+    filename = "report_r.png", path = here::here("output"),
 )

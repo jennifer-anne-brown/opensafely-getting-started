@@ -7,9 +7,23 @@ actions:
       highly_sensitive:
         dataset: output/dataset.csv.gz
 
-  generate_report:
-    run: r:latest analysis/report.R
+  generate_report_py:
+    run: python:v2 python analysis/report.py
     needs: [generate_dataset]
     outputs:
       moderately_sensitive:
-        chart: output/report.png
+        chart: output/report_py.png
+
+  generate_report_patientid_py:
+    run: python:v2 python analysis/report_patientid.py
+    needs: [generate_dataset]
+    outputs:
+      moderately_sensitive:
+        chart: output/report_patientid_py.png
+
+  generate_report_r:
+    run: r:v2 analysis/report.R 
+    needs: [generate_dataset]
+    outputs:
+      moderately_sensitive:
+        chart: output/report_r.png
